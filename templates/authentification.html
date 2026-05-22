@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block content %}
+
+    <div class="signin-wrapper">
+  <h1 class="signin-title">JOURNAL JOJ-NEW</h1>
+  <div class="signin-card">
+    <h2>Connectez-vous ici</h2>
+
+    {% if erreur %}
+      <p style="color: #ff6b6b; font-size: 13px; margin-bottom: 1rem;">{{ erreur }}</p>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="field">
+        <span class="field-icon">✉</span>
+        <input type="text" name="Email" placeholder="Nom d'utilisateur">
+      </div>
+      <div class="field">
+        <span class="field-icon">🔒</span>
+        <input type="password" name="mot_de_passe" id="mot_de_passe" placeholder="Mot de passe">
+      </div>
+      <label class="show-pwd">
+        <input type="checkbox" onchange="document.getElementById('mot_de_passe').type = this.checked ? 'text' : 'password'">
+        Afficher le mot de passe
+      </label>
+      <button type="submit" class="btn-signin">Se connecter</button>
+      <div class="bottom-row">
+        <label>
+          <input type="checkbox" name="remember"> Se souvenir de moi
+        </label>
+        <a href="#" class="forgot">Mot de passe oublié ?</a>
+      </div>
+      <div class="signup-row">
+        Pas encore de compte ? <a href="{%url 'inscription' %}">Inscrivez-vous</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

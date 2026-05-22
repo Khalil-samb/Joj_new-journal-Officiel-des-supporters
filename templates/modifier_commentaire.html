@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+        <h3>Modifier votre commentaire</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="messages" class="form-control mb-3">{{ commentaire.messages }}</textarea>
+
+            <button type="submit" class="btn btn-success">Modifier</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

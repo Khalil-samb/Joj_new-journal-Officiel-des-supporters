@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Formulaire{% endblock %}
+
+{% block content %}
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="../static/image/joj-Dakar.png" class="d-block w-100" alt="image1"> <!-- ✅ espace retiré -->
+    </div>
+    <div class="carousel-item">
+      <img src="../static/image/joj-Dakar2.png" class="d-block w-100" alt="image2">
+    </div>
+    <div class="carousel-item">
+      <img src="../static/image/joj-Dakar3.png" class="d-block w-100" alt="image3">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- ✅ Bootstrap Bundle (inclut Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-5 fw-bold" style="color: blue;"> <strong> Ajouter des categories et des articles </strong> </h2>
+
+    <div class="row g-4">
+
+        <!-- ================= CATEGORIE ================= -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                <h4 class="mb-3 text-primary">➕ Nouvelle catégorie</h4>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nom de la catégorie</label>
+                        {{ form_cat.nom_categorie }}
+                    </div>
+
+                    <button class="btn btn-primary w-100">
+                        Ajouter catégorie
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- ================= ARTICLE ================= -->
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                <h4 class="mb-3 text-success">📰 Nouvel article</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- ERREURS -->
+                    {% if form_article.errors %}
+                        <div class="alert alert-danger">
+                            {% for field in form_article %}
+                                {% for error in field.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <!-- CATEGORIE -->
+                    <div class="mb-3">
+                        <label class="form-label">Choisir une catégorie</label>
+                        {{ form_article.Categorie }}
+                    </div>
+
+                    <!-- TITRE -->
+                    <div class="mb-3">
+                        <label class="form-label">Titre</label>
+                        {{ form.titre }}
+                    </div>
+
+                    <!-- CONTENU -->
+                    <div class="mb-3">
+                        <label class="form-label">Contenu</label>
+                        {{ form_article.contenu }}
+                    </div>
+
+                    <!-- PUBLIER -->
+                    <div class="form-check mb-3">
+                        {{ form_article.publier }}
+                        <label class="form-check-label">Publier</label>
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="mb-3">
+                        <label class="form-label">Image</label>
+                        {{ form_article.image }}
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        🚀 Publier l'article
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
